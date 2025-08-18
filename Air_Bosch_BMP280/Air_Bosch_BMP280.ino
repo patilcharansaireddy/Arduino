@@ -17,13 +17,19 @@ void loop() {
  
   Oled.setFont(u8x8_font_chroma48medium8_r); 
   Oled.setCursor(0, 0);    // Set the Coordinates 
-  Oled.print("Temp Value:");   
-  Oled.print(Pressure.readTemperature()); // Print the Values  
+  Oled.print("Temp:");   
+  Oled.print(Pressure.readTemperature()); // Print the Values 
+  Oled.print("C"); 
   Oled.setCursor(0, 1);
-  Oled.print("P Value:");   
+  Oled.print("Pres:");   
   Oled.print(Pressure.readPressure()); 
+  Oled.print("pa");
+  Oled.setCursor(0, 3);
+  Oled.print("Alt:");   
+  Oled.print(Pressure.readAltitude()); 
+  Oled.print("m");
   Oled.refreshDisplay();    // Update the Display 
-  delay(1000);
+  
   // Get and print temperatures
   Serial.print("Temp: ");
   Serial.print(Pressure.readTemperature());
@@ -41,5 +47,5 @@ void loop() {
  
   Serial.println("\n");//add a line between output of different times.
  
-  delay(1000);
+
 }
