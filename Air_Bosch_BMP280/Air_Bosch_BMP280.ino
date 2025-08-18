@@ -4,11 +4,26 @@
 float pressure;
  
 void setup() {
+  	
+  Oled.begin();
+  Oled.setFlipMode(true); // Sets the rotation of the screen
   Serial.begin(9600);
   Pressure.begin();
 }
  
 void loop() {
+  	
+  int random_value = analogRead(A0);   //read value from A0
+ 
+  Oled.setFont(u8x8_font_chroma48medium8_r); 
+  Oled.setCursor(0, 0);    // Set the Coordinates 
+  Oled.print("Temp Value:");   
+  Oled.print(Pressure.readTemperature()); // Print the Values  
+  Oled.setCursor(0, 1);
+  Oled.print("P Value:");   
+  Oled.print(Pressure.readPressure()); 
+  Oled.refreshDisplay();    // Update the Display 
+  delay(1000);
   // Get and print temperatures
   Serial.print("Temp: ");
   Serial.print(Pressure.readTemperature());
